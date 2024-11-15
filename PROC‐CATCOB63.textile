@@ -1,0 +1,72 @@
+# Proc para compilação e linkedição COBOL
+## A proc será acionada ao final da proc
+### A proc receberá como parâmetro o programa 
+//CATCOB63  JOB    ('00'),TSO.&SYSUID,NOTIFY=&SYSUID,                   
+//          MSGCLASS=T,MSGLEVEL=1,CLASS=A,REGION=0M                     
+//*------------------------------------------------------------------*  
+//* ESSA PROC RECEBE COMO PARAMETRO SEU PROGRAMA - NA ULTIMA LINHA      
+//* COMPILA E LINKEDITA PROGRAMA COBOL BATCH VERSAO 6.3 (VITAL)         
+//*------------------------------------------------------------------*  
+//COMPCOB PROC MOD=&PROG,                                               
+//        DSN='&SYSUID.WORKBOOK.COBOL',                                 
+//        COPY='&SYSUID.WORKBOOK.COPY',                                 
+//        LIB='&SYSUID.WORKBOOK.LOADLIB'                                
+//*------------------------------------------------------------------*  
+//*------------------------IMPORTANTE--------------------------------*  
+//* DEVIDO A MUDANCAS NO COMPILADOR O ARQUIVO DE LIB DEVE ESTAR NO   *  
+//* FORMATO PDSE, CASO CONTRARIO ABENDARA POR ERRO DE ALOCACAO       *  
+//*------------------------------------------------------------------*  
+//*------------------------------------------------------------------*  
+//COB    EXEC PGM=IGYCRCTL,REGION=2M,PARM=('BUFSIZE(32760)',LIB,NOOPT,  
+//       'FLAG(I,W)',RENT,LIST,'ARITH(EXTEND)',SSRANGE)                 
+//STEPLIB  DD DISP=SHR,DSN=IGY630.SIGYCOMP                              
+//SYSLIB   DD DSN=&DSN,DISP=SHR                                         
+//         DD DSN=&COPY,DISP=SHR                                        
+//         DD DSN=CEE.SCEESAMP,DISP=SHR                                 
+//SYSPRINT DD SYSOUT=*                                                  
+//SYSIN    DD DSN=&DSN(&MOD),                                           
+//         DISP=SHR                                                     
+//SYSLIN   DD DSN=&&LOADSET,                                            
+//         UNIT=SYSDA,SPACE=(180,(250,100)),DISP=(MOD,PASS)             
+//SYSUT1   DD  UNIT=SYSALLDA,SPACE=(CYL,(1,1)),VOL=(,,,1)               
+//SYSUT2   DD  UNIT=SYSALLDA,SPACE=(CYL,(1,1)),VOL=(,,,1)               
+//SYSUT3   DD  UNIT=SYSALLDA,SPACE=(CYL,(1,1)),VOL=(,,,1)               
+//SYSUT4   DD  UNIT=SYSALLDA,SPACE=(CYL,(1,1)),VOL=(,,,1)               
+//SYSUT5   DD  UNIT=SYSALLDA,SPACE=(CYL,(1,1)),VOL=(,,,1)               
+//SYSUT6   DD  UNIT=SYSALLDA,SPACE=(CYL,(1,1)),VOL=(,,,1)               
+//SYSUT7   DD  UNIT=SYSALLDA,SPACE=(CYL,(1,1)),VOL=(,,,1)               
+//SYSUT8   DD  UNIT=SYSALLDA,SPACE=(CYL,(1,1)),VOL=(,,,1)               
+//SYSUT9   DD  UNIT=SYSALLDA,SPACE=(CYL,(1,1)),VOL=(,,,1)               
+//SYSUT10  DD  UNIT=SYSALLDA,SPACE=(CYL,(1,1)),VOL=(,,,1)               
+//SYSUT11  DD  UNIT=SYSALLDA,SPACE=(CYL,(1,1)),VOL=(,,,1)               
+//SYSUT12  DD  UNIT=SYSALLDA,SPACE=(CYL,(1,1)),VOL=(,,,1)               
+//SYSUT13  DD  UNIT=SYSALLDA,SPACE=(CYL,(1,1)),VOL=(,,,1)              
+//SYSUT14  DD  UNIT=SYSALLDA,SPACE=(CYL,(1,1)),VOL=(,,,1)               
+//SYSUT15  DD  UNIT=SYSALLDA,SPACE=(CYL,(1,1)),VOL=(,,,1)              
+//SYSMDECK DD  UNIT=SYSALLDA,SPACE=(CYL,(1,1)),VOL=(,,,1)              
+//*                                                                     
+//********************************************************************  
+//LKED   EXEC PGM=IEWL,                                                 
+//       PARM='XREF,RENT',COND=(5,LT,COB)                               
+//SYSLIB   DD DSN=CEE.SCEELKED,DISP=SHR                                 
+//         DD DSN=SYS1.LINKLIB,DISP=SHR                                 
+//         DD DSN=&LIB,DISP=SHR                                         
+//SYSLMOD  DD DSN=&LIB(&MOD),                                           
+//         DISP=SHR                                                     
+//SYSUT1   DD UNIT=SYSDA,DCB=BLKSIZE=1024,                              
+//         SPACE=(1024,(200,20))                                        
+//SYSPRINT DD SYSOUT=A                                                 
+//SYSLIN   DD DSN=&&LOADSET,                                            
+//         DISP=(OLD,DELETE)                                            
+//FIMPROC  PEND                                                         
+//*-------| FIM |-----* O CARTAO PEND FINALIZA A PROC --------------*   
+//*=================================================================    
+//*------> ACIONA PROC E PASSA O PROG QUE VAI COMPILAR  <-----------*  
+//*CATCOB   EXEC COMPCOB,PROG=HELLO01  /* JA COMPILADO                  
+//*CATCOB   EXEC COMPCOB,PROG=HELLO02  /* JA COMPILADO                 
+//*CATCOB   EXEC COMPCOB,PROG=LAB01    /* JA COMPILADO                 
+//*CATCOB   EXEC COMPCOB,PROG=LAB02    /* JA COMPILADO                 
+//CATCOB    EXEC COMPCOB,PROG=MEUPROG  /* PROXIMO PRA COMPILAR          
+//*----------------------     |SEUPROG ACIMA ------------------------*  
+//* <-- AO COLOCAR ASTERISCO NA COLUNA 3 VIRA COMENTARIO ------------*  
+//* <-- E SERAO IGNORADOS PELO JES QUE VALIDA OS JCLS   -------------*  
