@@ -4,9 +4,7 @@
 ### Verifique se compilação foi executada ok, antes
 //JCLPARAM  JOB ('00'),TSO.&SYSUID,REGION=0M,NOTIFY=&SYSUID,          
 //          MSGCLASS=T,MSGLEVEL=1,CLASS=A                             
-//*------------------------------------------------------------------*
 //JOBLIB    DD DSN=&SYSUID..WORKBOOK.LOADLIB,DISP=SHR                 
-//*------------------------------------------------------------------*
 //STEP01    EXEC PGM=OLAPARAM                                         
 //SYSIN     DD *                                                      
 VITAL                                                                 
