@@ -6,7 +6,6 @@
 //* ------------------------------------------------------------------*                                               
 //* CRIA ARQUIVO PARTICIONADO LIBRARY TIPO PDSE PARA FONTES           
 //* ------------------------------------------------------------------*
-//*                                                                   
 //STEP1    EXEC PGM=IEFBR14                                           
 //SYSPRINT DD SYSOUT=*                                                
 //SYSIN    DD DSN=&SYSUID..COBOL.FONTES,UNIT=SYSDA,                   
