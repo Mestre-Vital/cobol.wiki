@@ -3,7 +3,7 @@
 ### Para guardar fontes COBOL
 //CRIARQPO JOB (CRIARPO),TSO.&SYSUID,CLASS=A,REGION=200M,             
 //         MSGCLASS=X,MSGLEVEL=(1,1),NOTIFY=&SYSUID                   
-//*------------------------------------------------------------------*
+//*------------------------------------------------------------------*                                               
 //* CRIA ARQUIVO PARTICIONADO LIBRARY TIPO PDSE PARA FONTES           
 //*------------------------------------------------------------------*
 //*                                                                   
