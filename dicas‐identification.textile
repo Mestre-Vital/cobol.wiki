@@ -1,26 +1,26 @@
 # Dicas da Identification Division
 ## Linha do Cobol, margens
 ### Instruções obrigatórias
-----+----1----+----2----+----3----+----4----+----5----+----6----+----7--
-       IDENTIFICATION              DIVISION.   (Obrigatório)
-         PROGRAM-ID.               LAB01.      (Obrigatório)
-         AUTHOR.                   ALUNO.
-         DATE-WRITTEN.             10/11/2024.
-         DATE-COMPILED.            10/11/2024.
-         INSTALLATION.             Computing Laboratories.
-         SECURITY.
-           PROGRAMA TESTE COM AS AREAS OBRIGATORIAS DO COBOL.
-           COLUNA 7 IDENTIFICA O TIPO DE LINHA
-           COM ASTERISCO(*) SERVE COMO COMENTARIOS
-           EM BRANCO( ) LINHA DE DECLARACAO/COMANDOS
-           COM A LETRA(D) INFORMACAO PARA DEBUG
-           COM HIFEN(-) CONTINUACAO APOS APOSTROFO/ASPAS(")
-           COLUNA 8 - MARGEM A: DIVISOES, SECOES, PARAGRAFOS...
-           COLUNA 12 - MARGEM B: DECLARACOES, INSTRUCOES, VERBOS
-           
-       PROCEDURE                   DIVISION. (Obrigatório)
-           DISPLAY "Hello World".            (Obrigatório) 
-           STOP RUN.                      	(Obrigatório)
+----+----1----+----2----+----3----+----4----+----5----+----6----+----7--  
+       IDENTIFICATION              DIVISION.   (Obrigatório)  
+         PROGRAM-ID.               LAB01.      (Obrigatório)  
+         AUTHOR.                   ALUNO.  
+         DATE-WRITTEN.             10/11/2024.  
+         DATE-COMPILED.            10/11/2024.  
+         INSTALLATION.             Computing Laboratories.  
+         SECURITY.  
+           PROGRAMA TESTE COM AS AREAS OBRIGATORIAS DO COBOL.  
+           COLUNA 7 IDENTIFICA O TIPO DE LINHA  
+           COM ASTERISCO(*) SERVE COMO COMENTARIOS  
+           EM BRANCO( ) LINHA DE DECLARACAO/COMANDOS  
+           COM A LETRA(D) INFORMACAO PARA DEBUG  
+           COM HIFEN(-) CONTINUACAO APOS APOSTROFO/ASPAS(")  
+           COLUNA 8 - MARGEM A: DIVISOES, SECOES, PARAGRAFOS...  
+           COLUNA 12 - MARGEM B: DECLARACOES, INSTRUCOES, VERBOS  
+             
+       PROCEDURE                   DIVISION. (Obrigatório)  
+           DISPLAY "Hello World".            (Obrigatório)   
+           STOP RUN.                      	(Obrigatório)  
 
 
 
