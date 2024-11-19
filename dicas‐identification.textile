@@ -1,7 +1,7 @@
 # Dicas da Identification Division
 ## Linha do Cobol, margens
 ### Instruções obrigatórias
-----+----1----+----2----+----3----+----4----+----5----+----6----+----7--  
+```----+----1----+----2----+----3----+----4----+----5----+----6----+----7--  
        IDENTIFICATION              DIVISION.   (Obrigatório)  
          PROGRAM-ID.               LAB01.      (Obrigatório)  
          AUTHOR.                   ALUNO.  
@@ -20,7 +20,8 @@
              
        PROCEDURE                   DIVISION. (Obrigatório)  
            DISPLAY "Hello World".            (Obrigatório)   
-           STOP RUN.                      	(Obrigatório)  
+           STOP RUN.                      	(Obrigatório)  ```
+
 
 
 
