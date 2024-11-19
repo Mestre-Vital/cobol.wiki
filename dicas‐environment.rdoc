@@ -1,0 +1,28 @@
+# Dicas Cobol Environment Division  
+## Assinalamentos de arquivo no pgm com JCL  
+### Definição do cartão DD DSN  
+
+
+.........1.........2.........3.........4.........5.........6.........7..  
+       ENVIRONMENT                 DIVISION.  
+       CONFIGURATION               SECTION.   
+       SPECIAL-NAMES.                         
+           DECIMAL-POINT   IS  COMMA.         
+                                              
+       INPUT-OUTPUT                SECTION.   
+       FILE-CONTROL.                          
+           SELECT  ARQ01  ASSIGN   TO  MEUDSN01.
+           SELECT  ARQ02  ASSIGN   TO  MEUDSN02.
+
+      * Na seção de I/O informa a ligacao dos arquivos com o JCL.
+      * ARQ01 e ARQ02 são nomes internos ao programa
+      * MEUDSN01 e MEUDSN02 sao os nome para o JCL cartao DD 
+      * //MEUDSN01 DD DSN=&SYSUID..CADASTRO.ENTRADA,DISP=SHR,
+      * //MEUDSN02 DD DSN=&SYSUID..CADASTRO.SAIDA,DISP=(,CATLG,DELETE),
+      * // UNIT=SYSDA,SPACE=(TRK,(30,15),RLSE)
+      * // DCB=(LRECL=80,RECFM=FB,BLKSIZE=27920)
+      * 
+      * PARA RODAR NO GNUCOBOL TROQUE MEUDSN01 POR 
+      *  “C:\GNUCOBOL\ENTRATA.TXT”
+      * 
+      * ESSA DIVISAO USAMOS QUANDO TIVER ARQUIVOS DE ENTRADA OU SAIDA
