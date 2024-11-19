@@ -1,29 +1,29 @@
 # Dicas Cobol Data Division  
 ## Areas de leitura e gravação  
 ### Variáveis  
-----+----1----+----2----+----3----+----4----+----5----+----6----+----7--
-       DATA                        DIVISION.           
-       FILE                        SECTION.            
-       FD  ARQ01 
-           RECORDING MODE IS  F
-           BLOCK CONTAINS 0 CHARACTERS 
-           RECORD CONTAINS   80.                       
-       01  REG01                   PIC X(80).
+----+----1----+----2----+----3----+----4----+----5----+----6----+----7--  
+       DATA                        DIVISION.  
+       FILE                        SECTION.           
+       FD  ARQ01  
+           RECORDING MODE IS  F  
+           BLOCK CONTAINS 0 CHARACTERS  
+           RECORD CONTAINS   80.                 
+       01  REG01                   PIC X(80).  
                   
-       FD  ARQ02
-           RECORDING MODE IS  F
-           BLOCK CONTAINS 0 CHARACTERS
-           RECORD CONTAINS   90.                       
-       01  REG02                   PIC X(90).
+       FD  ARQ02  
+           RECORDING MODE IS  F  
+           BLOCK CONTAINS 0 CHARACTERS  
+           RECORD CONTAINS   90.  
+       01  REG02                   PIC X(90).  
               
-       WORKING-STORAGE             SECTION.            
-       01  FILLER.                                     
-           05  WK-REG01            PIC  X(80).         
-           05  WK-REG02            PIC  X(90).         
-           05  FILLER              REDEFINES  WK-REG02.
-               10  REG02-NUM       PIC  9(05).         
-               10  REG02-PARM      PIC  X(05).         
-               10  REG02-LIT       PIC  X(80).                    
+       WORKING-STORAGE             SECTION.  
+       01  FILLER.  
+           05  WK-REG01            PIC  X(80).  
+           05  WK-REG02            PIC  X(90).  
+           05  FILLER              REDEFINES  WK-REG02.  
+               10  REG02-NUM       PIC  9(05).  
+               10  REG02-PARM      PIC  X(05).  
+               10  REG02-LIT       PIC  X(80).  
         
            05  WK-FIM-ARQ01        PIC  X(01)  VALUE  'N'.        
                88  FIM-ARQ01       VALUE 'S'.                     
